@@ -1,0 +1,13 @@
+---
+- name: Validate full SSH configuration
+  ansible.builtin.command: /usr/sbin/sshd -t
+  changed_when: false
+  register: ssh_validation
+  listen: Validate SSH
+
+- name: Restart SSH
+  ansible.builtin.service:
+    name: ssh
+    state: restarted
+  when: ssh_validation.rc == 0
+  listen: Validate SSH
